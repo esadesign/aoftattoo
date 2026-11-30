@@ -1,23 +1,19 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { Language, LocaleContent, PageRoute } from '../types/studio';
+import { LocaleContent, PageRoute } from '../types/studio';
 
 interface NavbarProps {
   studioName: string;
   content: LocaleContent['nav'];
-  language: Language;
   activePage: PageRoute;
   onNavigate: (page: PageRoute) => void;
-  onToggleLanguage: () => void;
 }
 
 export function Navbar({
   studioName,
   content,
-  language,
   activePage,
   onNavigate,
-  onToggleLanguage,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -49,7 +45,7 @@ export function Navbar({
           <span>{studioName}</span>
         </button>
 
-        <div className="hidden md:flex items-center gap-8 shrink-0">
+        <div className="hidden md:flex items-center shrink-0">
           <nav aria-label="Primary navigation" className="flex items-center gap-7">
             {navItems.map((item) => {
               const isActive = activePage === item.page;
@@ -70,31 +66,9 @@ export function Navbar({
               );
             })}
           </nav>
-
-          <button
-            type="button"
-            onClick={onToggleLanguage}
-            aria-label={content.langSwitchAria}
-            data-testid="language-toggle"
-            data-lang={language}
-            className="rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[2px] text-white border border-[#222222] bg-[#070707]/80 hover:border-white hover:bg-[#121212] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
-          >
-            {content.langSwitchLabel}
-          </button>
         </div>
 
-        <div className="flex md:hidden items-center gap-1.5 shrink-0">
-          <button
-            type="button"
-            onClick={onToggleLanguage}
-            aria-label={content.langSwitchAria}
-            data-testid="language-toggle-mobile"
-            data-lang={language}
-            className="rounded-full min-w-[40px] min-h-[40px] px-2.5 py-1.5 text-xs font-semibold uppercase tracking-[1.5px] text-white border border-[#222222] bg-[#070707]/80 hover:border-white hover:bg-[#121212] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            {content.langSwitchLabel}
-          </button>
-
+        <div className="flex md:hidden items-center shrink-0">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -110,7 +84,7 @@ export function Navbar({
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden bg-black/95 backdrop-blur-md border-t border-[#222222] px-4 py-3 flex flex-col gap-1"
+          className="md:hidden bg-black/95 border-t border-[#222222] px-4 py-3 flex flex-col gap-1"
         >
           {navItems.map((item) => {
             const isActive = activePage === item.page;
