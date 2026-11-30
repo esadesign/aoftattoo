@@ -160,7 +160,7 @@ export function PortfolioPage({ content, items }: PortfolioPageProps) {
                         />
                         <span
                           aria-hidden="true"
-                          className="absolute top-3.5 right-3.5 rounded-full bg-black/75 backdrop-blur-md border border-white/30 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[1.5px] text-white opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-300"
+                          className="absolute top-3.5 right-3.5 rounded-full bg-black/85 border border-white/30 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[1.5px] text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200"
                         >
                           {content.viewBadgeLabel || 'View'}
                         </span>
@@ -185,7 +185,7 @@ export function PortfolioPage({ content, items }: PortfolioPageProps) {
           aria-modal="true"
           aria-label={lightboxItem.title}
           onClick={() => setLightboxItem(null)}
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4 sm:p-8"
         >
           <div
             onClick={(event) => event.stopPropagation()}
@@ -225,7 +225,7 @@ export function PortfolioPage({ content, items }: PortfolioPageProps) {
                     type="button"
                     onClick={() => handleStepLightbox(-1)}
                     aria-label={content.prevImageLabel}
-                    className="rounded-full absolute left-3 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center bg-black/80 backdrop-blur-sm border border-[#222222] text-white hover:bg-white hover:text-black hover:border-white transition-colors cursor-pointer"
+                    className="rounded-full absolute left-3 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center bg-black/85 border border-[#222222] text-white hover:bg-white hover:text-black hover:border-white transition-colors cursor-pointer"
                   >
                     <ChevronLeft size={22} aria-hidden="true" />
                   </button>
@@ -233,7 +233,7 @@ export function PortfolioPage({ content, items }: PortfolioPageProps) {
                     type="button"
                     onClick={() => handleStepLightbox(1)}
                     aria-label={content.nextImageLabel}
-                    className="rounded-full absolute right-3 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center bg-black/80 backdrop-blur-sm border border-[#222222] text-white hover:bg-white hover:text-black hover:border-white transition-colors cursor-pointer"
+                    className="rounded-full absolute right-3 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center bg-black/85 border border-[#222222] text-white hover:bg-white hover:text-black hover:border-white transition-colors cursor-pointer"
                   >
                     <ChevronRight size={22} aria-hidden="true" />
                   </button>
