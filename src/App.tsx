@@ -6,11 +6,10 @@ import { HomePage } from './components/HomePage';
 import { Navbar } from './components/Navbar';
 import { PortfolioPage } from './components/PortfolioPage';
 import { DEFAULT_CONTENT } from './data/defaultContent';
-import { Language, PageRoute, StudioContentData } from './types/studio';
+import { PageRoute, StudioContentData } from './types/studio';
 import { normalizeStudioContent } from './utils/studioLogic';
 
 export default function App() {
-  const [language, setLanguage] = useState<Language>('en');
   const [activePage, setActivePage] = useState<PageRoute>('home');
   const [contentData, setContentData] = useState<StudioContentData>(DEFAULT_CONTENT);
 
@@ -38,30 +37,20 @@ export default function App() {
     };
   }, []);
 
-  useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
-
   const handleNavigate = (page: PageRoute) => {
     setActivePage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleToggleLanguage = () => {
-    setLanguage((prev) => (prev === 'en' ? 'th' : 'en'));
-  };
-
-  const activeLocale = contentData[language];
+  const activeLocale = contentData.en;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#070707] text-[#CCCCCC]">
       <Navbar
         studioName={contentData.studio.name}
         content={activeLocale.nav}
-        language={language}
         activePage={activePage}
         onNavigate={handleNavigate}
-        onToggleLanguage={handleToggleLanguage}
       />
 
       <main className="flex-1">
@@ -87,7 +76,7 @@ export default function App() {
       </main>
 
       <Footer content={activeLocale.footer} studio={contentData.studio} />
-      <FloatingWhatsApp language={language} />
+      <FloatingWhatsApp />
     </div>
   );
 }
