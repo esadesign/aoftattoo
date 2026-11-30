@@ -124,32 +124,5 @@ export function normalizeStudioContent(raw: unknown): StudioContentData {
       },
       footer: { ...DEFAULT_CONTENT.en.footer, ...(candidate.en?.footer ?? {}) },
     },
-    th: {
-      ...DEFAULT_CONTENT.th,
-      ...(candidate.th ?? {}),
-      nav: { ...DEFAULT_CONTENT.th.nav, ...(candidate.th?.nav ?? {}) },
-      hero: { ...DEFAULT_CONTENT.th.hero, ...(candidate.th?.hero ?? {}) },
-      whyChooseUs: {
-        ...DEFAULT_CONTENT.th.whyChooseUs,
-        ...(candidate.th?.whyChooseUs ?? {}),
-      },
-      nailSalon: {
-        ...DEFAULT_CONTENT.th.nailSalon,
-        ...(candidate.th?.nailSalon ?? {}),
-      },
-      portfolio: {
-        ...DEFAULT_CONTENT.th.portfolio,
-        ...(candidate.th?.portfolio ?? {}),
-      },
-      contact: {
-        ...DEFAULT_CONTENT.th.contact,
-        ...(candidate.th?.contact ?? {}),
-        validation: {
-          ...DEFAULT_CONTENT.th.contact.validation,
-          ...(candidate.th?.contact?.validation ?? {}),
-        },
-      },
-      footer: { ...DEFAULT_CONTENT.th.footer, ...(candidate.th?.footer ?? {}) },
-    },
   };
 }
