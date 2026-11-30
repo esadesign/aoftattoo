@@ -21,17 +21,6 @@ export function Footer({ content, studio }: FooterProps) {
           >
             {content.instagramLabel}
           </a>
-          <span aria-hidden="true" className="text-[#444444]">
-            |
-          </span>
-          <a
-            href={studio.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[#CCCCCC] hover:text-white transition-colors underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
-          >
-            {content.facebookLabel}
-          </a>
         </div>
       </div>
     </footer>
