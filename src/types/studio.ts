@@ -1,5 +1,3 @@
-export type Language = 'en' | 'th';
-
 export type PageRoute = 'home' | 'portfolio' | 'contact';
 
 export type CategorySlug =
@@ -51,8 +49,6 @@ export interface LocaleContent {
     home: string;
     portfolio: string;
     contact: string;
-    langSwitchLabel: string;
-    langSwitchAria: string;
     menuOpenAria: string;
     menuCloseAria: string;
   };
@@ -126,7 +122,6 @@ export interface StudioContentData {
   portfolio: PortfolioItem[];
   studio: StudioInfo;
   en: LocaleContent;
-  th: LocaleContent;
 }
 
 export interface BookingFormValues {
