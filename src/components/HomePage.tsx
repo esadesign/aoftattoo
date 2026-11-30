@@ -8,21 +8,49 @@ interface HomePageProps {
   onNavigate: (page: PageRoute) => void;
 }
 
-const MARQUEE_TEXT =
-  'SAK YANT • REALISM • GEOMETRIC • POLYNESIAN • FULL SLEEVE • MINIMAL • KARON & KATA PHUKET';
+const HERO_BACKGROUND_IMAGE = '/kuvat/storefront-hero.jpg';
+const HERO_FOREGROUND_FALLBACK = '/kuvat/hero.jpg';
+const STYLE_TICKER_ITEMS = [
+  'SAK YANT',
+  'REALISM',
+  'GEOMETRIC',
+  'POLYNESIAN',
+  'FULL SLEEVE',
+  'MINIMAL',
+  'KARON & KATA PHUKET',
+];
 
 export function HomePage({ content, studio, onNavigate }: HomePageProps) {
+  const foregroundHeroImage =
+    studio.heroImage && studio.heroImage !== HERO_BACKGROUND_IMAGE
+      ? studio.heroImage
+      : HERO_FOREGROUND_FALLBACK;
+
   return (
     <div>
       <section
         aria-labelledby="hero-heading"
-        className="relative overflow-hidden"
+        className="relative overflow-hidden bg-[#070707]"
       >
+        <img
+          src={HERO_BACKGROUND_IMAGE}
+          alt=""
+          aria-hidden="true"
+          referrerPolicy="no-referrer"
+          onError={(event) => {
+            event.currentTarget.style.display = 'none';
+          }}
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center select-none"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/80 via-black/65 to-[#0a0a0a]"
+        />
         <div
           aria-hidden="true"
           className="hero-spotlight pointer-events-none absolute inset-0"
         />
-        <div className="relative max-w-[1200px] mx-auto px-6 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+        <div className="relative z-10 max-w-[1200px] mx-auto px-6 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
             <p className="text-xs sm:text-sm uppercase tracking-[2px] text-[#A6A9B0]">
               {content.hero.locationLine}
@@ -57,7 +85,7 @@ export function HomePage({ content, studio, onNavigate }: HomePageProps) {
           <div className="lg:col-span-6">
             <div className="rounded-xl border border-[#222222] bg-[#121212] h-[340px] sm:h-[420px] lg:h-full lg:min-h-[460px] overflow-hidden shadow-[0_24px_48px_-20px_rgba(0,0,0,0.85)]">
               <StudioImage
-                src={studio.heroImage}
+                src={foregroundHeroImage}
                 alt={content.hero.imageAlt}
                 loading="eager"
                 fallbackTitle={studio.name}
@@ -69,31 +97,25 @@ export function HomePage({ content, studio, onNavigate }: HomePageProps) {
       </section>
 
       <div
-        aria-label="Tattoo styles ticker"
+        aria-label="Tattoo styles"
         data-testid="style-marquee"
-        className="marquee-container border-y border-[#222222] bg-[#0a0a0a] py-3.5 overflow-hidden select-none"
+        className="border-y border-[#222222] bg-[#0a0a0a] py-3.5 px-6"
       >
-        <div className="marquee-track">
-          {[0, 1].map((dupIndex) => (
-            <div
-              key={dupIndex}
-              aria-hidden={dupIndex === 1}
-              className="flex items-center gap-8 pr-8 shrink-0"
+        <ul className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-2">
+          {STYLE_TICKER_ITEMS.map((styleLabel, index) => (
+            <li
+              key={styleLabel}
+              className="flex items-center gap-4 sm:gap-6 font-display text-xs sm:text-[13px] font-bold uppercase tracking-[2.5px] sm:tracking-[3px] text-[#A6A9B0]"
             >
-              {[0, 1, 2].map((repeatIndex) => (
-                <span
-                  key={repeatIndex}
-                  className="font-display text-xs sm:text-[13px] font-bold uppercase tracking-[3px] text-[#A6A9B0] whitespace-nowrap"
-                >
-                  {MARQUEE_TEXT}
-                  <span aria-hidden="true" className="ml-8 text-[#FF4500]">
-                    •
-                  </span>
+              <span>{styleLabel}</span>
+              {index < STYLE_TICKER_ITEMS.length - 1 && (
+                <span aria-hidden="true" className="text-[#555555]">
+                  •
                 </span>
-              ))}
-            </div>
+              )}
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
 
       <div className="max-w-[1200px] mx-auto px-6 py-16 lg:py-20 space-y-20">
