@@ -16,7 +16,7 @@ export const CATEGORY_ORDER: CategorySlug[] = [
 export const DEFAULT_CONTENT: StudioContentData = {
   studio: {
     name: 'Aof Tattoo Studio Phuket',
-    heroImage: '/kuvat/hero.jpg',
+    heroImage: '/kuvat/storefront-hero.jpg',
     email: 'aof@aoftattoostudio.com',
     phone: '+66 92 701 3659',
     address: '98, 98 Kata Rd, Karon, Amphoe Mueang Phuket, Phuket 83100, Thailand',
@@ -82,8 +82,6 @@ export const DEFAULT_CONTENT: StudioContentData = {
       home: 'Home',
       portfolio: 'Portfolio',
       contact: 'Contact',
-      langSwitchLabel: 'TH',
-      langSwitchAria: 'Switch language to Thai',
       menuOpenAria: 'Open navigation menu',
       menuCloseAria: 'Close navigation menu',
     },
@@ -205,143 +203,6 @@ export const DEFAULT_CONTENT: StudioContentData = {
           question: 'Is it safe and hygienic?',
           answer:
             'Your safety is my highest priority. I use 100% sterile, single-use disposable needles and follow strict professional hygiene standards.',
-        },
-      ],
-    },
-    footer: {
-      copyright: '© 2026 Aof Tattoo Studio Phuket. All rights reserved.',
-      instagramLabel: 'Instagram',
-      facebookLabel: 'Facebook',
-    },
-  },
-  th: {
-    nav: {
-      home: 'หน้าแรก',
-      portfolio: 'ผลงาน',
-      contact: 'ติดต่อ',
-      langSwitchLabel: 'EN',
-      langSwitchAria: 'Switch language to English',
-      menuOpenAria: 'เปิดเมนูนำทาง',
-      menuCloseAria: 'ปิดเมนูนำทาง',
-    },
-    hero: {
-      title: 'AOF TATTOO STUDIO PHUKET',
-      subtitle:
-        'เชี่ยวชาญการสักหลากหลายสไตล์ เช่น ลายสักญี่ปุ่น, งานเรียลลิสติก, แนวเรขาคณิต และลายสักยันต์ไทยดั้งเดิม!',
-      cta: 'ดูสไตล์ลายสัก',
-      secondaryCta: 'ติดต่อเรา',
-      imageAlt: 'Professional tattoo artist Aof working on a custom design at his studio in Phuket.',
-      locationLine: 'กะรน / กะตะ · ภูเก็ต ประเทศไทย',
-    },
-    whyChooseUs: {
-      heading: 'ทำไมต้องเลือกเรา?',
-      cards: [
-        {
-          title: '✨ งานออกแบบเฉพาะบุคคล',
-          description:
-            'รอยสักทุกชิ้นได้รับการออกแบบขึ้นมาโดยเฉพาะ เราทำงานร่วมกับคุณอย่างใกล้ชิดเพื่อเปลี่ยนไอเดียและแรงบันดาลใจของคุณให้กลายเป็นผลงานศิลปะชิ้นเอกชั่วชีวิต',
-        },
-        {
-          title: '🛡️ ความสะอาดและสุขอนามัย',
-          description:
-            'ความปลอดภัยของคุณคือสิ่งสำคัญที่สุดของเรา เราใช้เข็มสักแบบใช้ครั้งเดียวทิ้งที่ผ่านการฆ่าเชื้อ 100% และปฏิบัติตามมาตรฐานสุขอนามัยระดับโลกอย่างเคร่งครัด',
-        },
-        {
-          title: '🎋 สักยันต์ไทยดั้งเดิม',
-          description:
-            'สัมผัสประสบการณ์การสักยันต์ไทยดั้งเดิมที่รังสรรค์อย่างพิถีพิถัน โดยมีให้เลือกทั้งเทคนิคการสักด้วยไม้ไผ่แบบโบราณหรือการใช้เครื่องสักทันสมัย',
-        },
-      ],
-    },
-    nailSalon: {
-      title: '💅 บริการร้านทำเล็บมืออาชีพในสถานที่เดียวกัน',
-      body: 'กำลังมาใช้บริการพร้อมกับแฟนหรือต้องการการดูแลเป็นพิเศษอยู่ใช่ไหม? สตูดิโอของเรายังมีบริการร้านทำเล็บมืออาชีพในตั้งอยู่ในพื้นที่เดียวกัน คุณสามารถรับบริการสักลายและทำเล็บสวยๆ ได้ครบจบในที่เดียว!',
-    },
-    portfolio: {
-      heading: 'ผลงานของเรา',
-      intro:
-        'สำรวจความเชี่ยวชาญของเราในหลากหลายสไตล์ สามารถคลิกที่หน้าติดต่อเพื่อจองคิวสักของคุณ',
-      allFilter: 'ทั้งหมด',
-      emptyState: 'ยังไม่มีผลงานในหมวดหมู่นี้ในขณะนี้',
-      viewFullLabel: 'ดูภาพขนาดเต็ม',
-      viewBadgeLabel: 'ดูภาพขยาย',
-      closeLightboxLabel: 'ปิดหน้าต่างแสดงภาพ',
-      prevImageLabel: 'ภาพก่อนหน้า',
-      nextImageLabel: 'ภาพถัดไป',
-      categories: [
-        { slug: 'sak-yant', label: 'สักยันต์ (ไม้ไผ่ & เครื่องสัก)' },
-        { slug: 'realistic', label: 'ลายสักสไตล์เรียลลิสติก' },
-        { slug: 'geometric', label: 'ลายสักแนวเรขาคณิต' },
-        { slug: 'polynesian', label: 'ลายสักสไตล์โพลินีเซียน' },
-        { slug: 'full-sleeve', label: 'งานสักเต็มแขน (Full Sleeve)' },
-        { slug: 'half-sleeve', label: 'งานสักครึ่งแขน (Half Sleeve)' },
-        { slug: 'full-back', label: 'งานสักเต็มหลัง (Full Back)' },
-        { slug: 'coverup', label: 'งานสักทับรอยเดิม (Cover-up)' },
-        { slug: 'minimal', label: 'ลายสักสไตล์มินิมอล' },
-        { slug: 'small-jobs', label: 'งานสักขนาดเล็ก (Small Jobs)' },
-      ],
-    },
-    contact: {
-      heading: 'ติดต่อ & สถานที่ตั้ง',
-      intro: 'มีคำถาม ต้องการจองคิว หรือค้นหาที่ตั้งของสตูดิโอใช่ไหม?',
-      formHeading: 'จองคิวสัก',
-      nameLabel: 'ชื่อ',
-      namePlaceholder: 'John Doe',
-      emailLabel: 'อีเมล',
-      emailPlaceholder: 'email@example.com',
-      messageLabel: 'ข้อความ',
-      messagePlaceholder: 'บอกเราเกี่ยวกับไอเดียลายสัก ขนาด และตำแหน่งที่ต้องการ...',
-      submitLabel: 'ส่งข้อความ',
-      sentTitle: 'เตรียมข้อมูลส่งอีเมลเรียบร้อยแล้ว',
-      sentMessage:
-        'ระบบได้เตรียมข้อความการจองของคุณสำหรับแอปอีเมลเรียบร้อยแล้ว หรือคุณสามารถติดต่อเราโดยตรงผ่านอีเมลและ WhatsApp ด้านล่างได้ทันที',
-      openMailClientLabel: 'เปิดแอปอีเมลอีกครั้ง',
-      resetFormLabel: 'ส่งข้อความใหม่อีกครั้ง',
-      validation: {
-        nameRequired: 'กรุณากรอกชื่อของคุณ',
-        emailInvalid: 'กรุณากรอกอีเมลให้ถูกต้อง',
-        messageRequired: 'กรุณาระบุไอเดียลายสัก ขนาด และตำแหน่งที่ต้องการ',
-      },
-      infoHeading: 'ข้อมูลสตูดิโอ',
-      emailLabelInfo: 'อีเมล',
-      phoneLabelInfo: 'โทรศัพท์ / WhatsApp',
-      addressLabelInfo: 'ที่อยู่',
-      nailHeading: 'สอบถามข้อมูลร้านทำเล็บ',
-      nailBody:
-        'ต้องการจองคิวทำเล็บในสถานที่เดียวกันใช่ไหม? สามารถสอบถามคิวว่างและบริการของร้านทำเล็บได้เมื่อติดต่อเรา!',
-      mapHeading: 'สถานที่ทำงานของฉัน',
-      mapTitle: 'แผนที่แสดงที่ตั้ง Aof Tattoo Studio Phuket ถนนกะตะ กะรน ภูเก็ต',
-      faqHeading: 'คำถามที่พบบ่อย (FAQ)',
-      faqs: [
-        {
-          question: 'รอยสักราคาเท่าไหร่?',
-          answer:
-            'ราคาขึ้นอยู่กับขนาด รายละเอียด และเทคนิคที่ใช้ (ไม้ไผ่หรือเครื่องสัก) สามารถส่งไอเดียลายสักมาให้เราเพื่อประเมินราคาเบื้องต้นได้ครับ',
-        },
-        {
-          question: 'มีบริการช่วยออกแบบหรือวาดแบบให้ไหม?',
-          answer:
-            'มีครับแน่นอน! รอยสักทุกชิ้นเป็นงานออกแบบพิเศษ เราจะทำงานร่วมกันในการออกแบบและปรับแก้เพื่อให้มั่นใจว่าคุณจะได้ลายที่ต้องการอย่างแท้จริง',
-        },
-        {
-          question: 'สักเจ็บไหม?',
-          answer:
-            'ความเจ็บเป็นเรื่องส่วนบุคคลและขึ้นอยู่กับตำแหน่งบนร่างกาย โดยทั่วไปแล้ว การสักยันต์ด้วยไม้ไผ่แบบดั้งเดิมจะเจ็บน้อยกว่าและแผลหายเร็วกว่าการสักด้วยเครื่องอย่างเห็นได้ชัด',
-        },
-        {
-          question: 'ควรเตรียมตัวอย่างไรก่อนมาสัก?',
-          answer:
-            'นอนหลับพักผ่อนให้เพียงพอ ทานอาหารมื้อหลักมาให้เรียบร้อยก่อนเริ่มสัก และดื่มน้ำเยอะๆ งดดื่มแอลกอฮอล์ 24 ชั่วโมงก่อนถึงเวลานัดหมาย',
-        },
-        {
-          question: 'วิธีดูแลรักษารอยสักใหม่ทำอย่างไร?',
-          answer:
-            'ดูแลรอยสักให้สะอาด หลีกเลี่ยงการว่ายน้ำ เข้าซาวน่า และโดนแสงแดดโดยตรงในช่วง 2 สัปดาห์แรก ทาครีมบำรุงตามที่สตูดิโอแนะนำ',
-        },
-        {
-          question: 'ปลอดภัยและสะอาดถูกสุขอนามัยไหม?',
-          answer:
-            'ความปลอดภัยของคุณคือสิ่งสำคัญที่สุดของเรา เราใช้เข็มสักแบบใช้ครั้งเดียวทิ้งที่ผ่านการฆ่าเชื้อ 100% และปฏิบัติตามมาตรฐานสุขอนามัยระดับมืออาชีพอย่างเคร่งครัด',
         },
       ],
     },
