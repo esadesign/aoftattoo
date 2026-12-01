@@ -76,11 +76,11 @@ export function PortfolioPage({ content, items }: PortfolioPageProps) {
 
   return (
     <div className="max-w-[1200px] mx-auto px-6 py-12 lg:py-16 space-y-12">
-      <header className="space-y-4 border-b border-[#222222] pb-8">
+      <header className="space-y-4 border-b border-white/12 pb-8">
         <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[2px] text-white">
           {content.heading}
         </h1>
-        <p className="text-base sm:text-lg text-[#CCCCCC] max-w-2xl leading-relaxed">
+        <p className="text-base sm:text-lg text-[#D5D8E0] max-w-2xl leading-relaxed">
           {content.intro}
         </p>
       </header>
@@ -94,10 +94,10 @@ export function PortfolioPage({ content, items }: PortfolioPageProps) {
           type="button"
           onClick={() => setSelectedCategory('all')}
           aria-pressed={selectedCategory === 'all'}
-          className={`rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[1.5px] border transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 ${
+          className={`rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[1.5px] border transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 ${
             selectedCategory === 'all'
-              ? 'bg-white text-black border-white'
-              : 'bg-[#121212] text-[#CCCCCC] border-[#222222] hover:border-white hover:text-white'
+              ? 'bg-white text-[#20232A] border-white'
+              : 'fog-glass-surface text-[#D5D8E0] border-white/15 hover:border-white/50 hover:text-white'
           }`}
         >
           {content.allFilter}
@@ -111,10 +111,10 @@ export function PortfolioPage({ content, items }: PortfolioPageProps) {
               type="button"
               onClick={() => setSelectedCategory(category.slug)}
               aria-pressed={isActive}
-              className={`rounded-full px-5 py-2.5 text-xs font-medium tracking-wide border transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 ${
+              className={`rounded-full px-5 py-2.5 text-xs font-medium tracking-wide border transition-colors duration-200 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 ${
                 isActive
-                  ? 'bg-white text-black border-white font-semibold'
-                  : 'bg-[#121212] text-[#CCCCCC] border-[#222222] hover:border-white hover:text-white'
+                  ? 'bg-white text-[#20232A] border-white font-semibold'
+                  : 'fog-glass-surface text-[#D5D8E0] border-white/15 hover:border-white/50 hover:text-white'
               }`}
             >
               {category.label}
@@ -132,13 +132,13 @@ export function PortfolioPage({ content, items }: PortfolioPageProps) {
             >
               <h2
                 id={`cat-${section.category.slug}`}
-                className="font-display text-lg sm:text-2xl font-bold uppercase tracking-[2px] text-white border-b-2 border-[#A6A9B0] pb-3"
+                className="font-display text-lg sm:text-2xl font-bold uppercase tracking-[2px] text-white border-b-2 border-[#B8BCC6]/60 pb-3"
               >
                 {section.category.label}
               </h2>
 
               {section.items.length === 0 ? (
-                <div className="rounded-xl bg-[#121212] border border-[#222222] p-8 text-sm text-[#A6A9B0]">
+                <div className="fog-glass-surface rounded-xl border border-white/12 p-8 text-sm text-[#B8BCC6]">
                   {content.emptyState}
                 </div>
               ) : (
@@ -149,7 +149,7 @@ export function PortfolioPage({ content, items }: PortfolioPageProps) {
                         type="button"
                         onClick={() => setLightboxItem(item)}
                         aria-label={`${content.viewFullLabel}: ${item.title}`}
-                        className="portfolio-card group relative block w-full h-[340px] rounded-xl bg-[#121212] border border-[#222222] hover:border-white transition-colors duration-300 overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                        className="portfolio-card group relative block w-full h-[340px] rounded-xl fog-glass-surface border border-white/12 hover:border-white/50 transition-colors duration-300 overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
                       >
                         <StudioImage
                           src={item.image}
@@ -160,11 +160,11 @@ export function PortfolioPage({ content, items }: PortfolioPageProps) {
                         />
                         <span
                           aria-hidden="true"
-                          className="absolute top-3.5 right-3.5 rounded-full bg-black/85 border border-white/30 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[1.5px] text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200"
+                          className="absolute top-3.5 right-3.5 rounded-full bg-[#1C1E23]/90 border border-white/30 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[1.5px] text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200"
                         >
                           {content.viewBadgeLabel || 'View'}
                         </span>
-                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-4 pt-12 opacity-90 group-hover:opacity-100 transition-opacity">
+                        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#20232A]/95 via-[#20232A]/55 to-transparent p-4 pt-12 opacity-90 group-hover:opacity-100 transition-opacity">
                           <p className="text-xs sm:text-sm font-medium text-white tracking-wide">
                             {item.title}
                           </p>
@@ -185,15 +185,15 @@ export function PortfolioPage({ content, items }: PortfolioPageProps) {
           aria-modal="true"
           aria-label={lightboxItem.title}
           onClick={() => setLightboxItem(null)}
-          className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-[#20232A]/90 flex items-center justify-center p-4 sm:p-8"
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="relative max-w-4xl w-full rounded-xl overflow-hidden bg-[#121212] border border-[#222222] flex flex-col shadow-[0_24px_64px_rgba(0,0,0,0.85)]"
+            className="relative max-w-4xl w-full rounded-xl overflow-hidden fog-glass-surface border border-white/15 flex flex-col shadow-[0_24px_64px_rgba(0,0,0,0.65)]"
           >
-            <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-[#222222] bg-black">
+            <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-white/12 bg-[#1C1E23]/95">
               <div className="min-w-0">
-                <p className="text-xs uppercase tracking-[1.5px] text-[#A6A9B0] truncate">
+                <p className="text-xs uppercase tracking-[1.5px] text-[#B8BCC6] truncate">
                   {activeLightboxCategoryLabel}
                 </p>
                 <h3 className="font-display text-sm sm:text-base font-bold uppercase tracking-[1.5px] text-white truncate mt-0.5">
@@ -204,13 +204,13 @@ export function PortfolioPage({ content, items }: PortfolioPageProps) {
                 type="button"
                 onClick={() => setLightboxItem(null)}
                 aria-label={content.closeLightboxLabel}
-                className="rounded-full min-w-[44px] min-h-[44px] flex items-center justify-center border border-[#222222] text-white hover:bg-white hover:text-black hover:border-white transition-colors cursor-pointer shrink-0"
+                className="rounded-full min-w-[44px] min-h-[44px] flex items-center justify-center border border-white/20 text-white hover:bg-white hover:text-[#20232A] hover:border-white transition-colors cursor-pointer shrink-0"
               >
                 <X size={20} aria-hidden="true" />
               </button>
             </div>
 
-            <div className="relative bg-[#070707] flex items-center justify-center max-h-[75vh] overflow-hidden">
+            <div className="relative bg-[#181A1F] flex items-center justify-center max-h-[75vh] overflow-hidden">
               <StudioImage
                 src={lightboxItem.image}
                 alt={lightboxItem.title}
@@ -225,7 +225,7 @@ export function PortfolioPage({ content, items }: PortfolioPageProps) {
                     type="button"
                     onClick={() => handleStepLightbox(-1)}
                     aria-label={content.prevImageLabel}
-                    className="rounded-full absolute left-3 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center bg-black/85 border border-[#222222] text-white hover:bg-white hover:text-black hover:border-white transition-colors cursor-pointer"
+                    className="rounded-full absolute left-3 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center bg-[#1C1E23]/90 border border-white/20 text-white hover:bg-white hover:text-[#20232A] hover:border-white transition-colors cursor-pointer"
                   >
                     <ChevronLeft size={22} aria-hidden="true" />
                   </button>
@@ -233,7 +233,7 @@ export function PortfolioPage({ content, items }: PortfolioPageProps) {
                     type="button"
                     onClick={() => handleStepLightbox(1)}
                     aria-label={content.nextImageLabel}
-                    className="rounded-full absolute right-3 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center bg-black/85 border border-[#222222] text-white hover:bg-white hover:text-black hover:border-white transition-colors cursor-pointer"
+                    className="rounded-full absolute right-3 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center bg-[#1C1E23]/90 border border-white/20 text-white hover:bg-white hover:text-[#20232A] hover:border-white transition-colors cursor-pointer"
                   >
                     <ChevronRight size={22} aria-hidden="true" />
                   </button>

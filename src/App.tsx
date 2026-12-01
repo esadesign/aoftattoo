@@ -45,38 +45,67 @@ export default function App() {
   const activeLocale = contentData.en;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070707] text-[#CCCCCC]">
-      <Navbar
-        studioName={contentData.studio.name}
-        content={activeLocale.nav}
-        activePage={activePage}
-        onNavigate={handleNavigate}
-      />
+    <>
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 z-0 pointer-events-none bg-[#0d0e11]"
+        style={{ transform: 'translateZ(0)' }}
+      >
+        <div className="site-smoke-bg absolute inset-0" />
+        <svg
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full opacity-30 mix-blend-screen"
+        >
+          <filter id="site-smoke-texture">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.012"
+              numOctaves="3"
+              seed="5"
+            />
+            <feColorMatrix
+              type="matrix"
+              values="0 0 0 0 0.72  0 0 0 0 0.75  0 0 0 0 0.80  0 0 0 0.6 0"
+            />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#site-smoke-texture)" />
+        </svg>
+      </div>
 
-      <main className="flex-1">
-        {activePage === 'home' && (
-          <HomePage
-            content={activeLocale}
-            studio={contentData.studio}
-            onNavigate={handleNavigate}
-          />
-        )}
-        {activePage === 'portfolio' && (
-          <PortfolioPage
-            content={activeLocale.portfolio}
-            items={contentData.portfolio}
-          />
-        )}
-        {activePage === 'contact' && (
-          <ContactPage
-            content={activeLocale.contact}
-            studio={contentData.studio}
-          />
-        )}
-      </main>
+      <div className="relative z-10 min-h-screen flex flex-col text-[#CCCCCC]">
+        <Navbar
+          studio={contentData.studio}
+          instagramUrl={contentData.studio.instagram}
+          content={activeLocale.nav}
+          activePage={activePage}
+          onNavigate={handleNavigate}
+        />
 
-      <Footer content={activeLocale.footer} studio={contentData.studio} />
-      <FloatingWhatsApp />
-    </div>
+        <main className="flex-1">
+          {activePage === 'home' && (
+            <HomePage
+              content={activeLocale}
+              studio={contentData.studio}
+              onNavigate={handleNavigate}
+            />
+          )}
+          {activePage === 'portfolio' && (
+            <PortfolioPage
+              content={activeLocale.portfolio}
+              items={contentData.portfolio}
+            />
+          )}
+          {activePage === 'contact' && (
+            <ContactPage
+              content={activeLocale.contact}
+              studio={contentData.studio}
+            />
+          )}
+        </main>
+
+        <Footer content={activeLocale.footer} studio={contentData.studio} />
+        <FloatingWhatsApp />
+      </div>
+    </>
   );
 }

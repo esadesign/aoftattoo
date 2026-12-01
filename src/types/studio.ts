@@ -26,7 +26,6 @@ export interface StudioInfo {
   address: string;
   mapEmbedUrl: string;
   instagram: string;
-  facebook: string;
 }
 
 export interface WhyChooseUsCard {
@@ -114,7 +113,6 @@ export interface LocaleContent {
   footer: {
     copyright: string;
     instagramLabel: string;
-    facebookLabel: string;
   };
 }
 

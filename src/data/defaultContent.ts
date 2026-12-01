@@ -16,14 +16,13 @@ export const CATEGORY_ORDER: CategorySlug[] = [
 export const DEFAULT_CONTENT: StudioContentData = {
   studio: {
     name: 'Aof Tattoo Studio Phuket',
-    heroImage: '/kuvat/storefront-hero.jpg',
+    heroImage: '/kuvat/hero.jpg',
     email: 'aof@aoftattoostudio.com',
     phone: '+66 92 701 3659',
     address: '98, 98 Kata Rd, Karon, Amphoe Mueang Phuket, Phuket 83100, Thailand',
-mapEmbedUrl:
-      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.6697990754033!2d98.29777707551057!3d7.824730392195926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x305025231cf1a2fd%3A0x4edd3e746621229d!2sAof%20Tattoo%20Studio!5e0!3m2!1sen!2sth!4v1796036459450!5m2!1sen!2sth',
-    instagram: 'https://www.instagram.com/aoftattoostudiophuket',
-    facebook: 'https://www.facebook.com/aoftattoostudiophuket',
+    mapEmbedUrl:
+      'https://maps.google.com/maps?q=98%20Kata%20Rd%2C%20Karon%2C%20Amphoe%20Mueang%20Phuket%2C%20Phuket%2083100%2C%20Thailand&t=&z=16&ie=UTF8&iwloc=&output=embed',
+    instagram: 'https://www.instagram.com/aoftattoophuket?evlk=dTdnajQwdHdjN2Fi',
   },
   portfolio: [
     {
@@ -88,10 +87,11 @@ mapEmbedUrl:
     hero: {
       title: 'AOF TATTOO STUDIO PHUKET',
       subtitle:
-        'Expertise in various styles including Japanese, Realism, Geometric, and authentic Sak Yant!',
+        'Expertise in various tattoo styles including Japanese, Realism, Geometric, and authentic Sak Yant — plus our in-house salon for custom Nails and Eyelashes (eyelash extensions & lash treatments).',
       cta: 'Explore Styles',
       secondaryCta: 'Contact Us',
-      imageAlt: 'Professional tattoo artist Aof working on a custom design at his studio in Phuket.',
+      imageAlt:
+        'Master tattoo artist Aof working on a traditional Sak Yant tattoo at Aof Tattoo Studio Phuket',
       locationLine: 'Karon / Kata · Phuket, Thailand',
     },
     whyChooseUs: {
@@ -115,8 +115,8 @@ mapEmbedUrl:
       ],
     },
     nailSalon: {
-      title: '💅 Also Located Here: Professional Nail Salon',
-      body: 'Visiting with a partner or looking for more pampering? Our studio also features a professional nail salon in the exact same location. You can get your custom tattoos and fresh, beautiful nails all in one visit!',
+      title: '💅 Also Located Here: Nails & Eyelashes Salon',
+      body: 'Visiting with a partner or looking for complete beauty care? Our studio also features a professional salon in the exact same location offering Nails and Eyelashes — from gel manicures and nail art to custom eyelash extensions and lash treatments — all in one visit!',
     },
     portfolio: {
       heading: 'Our Masterworks',
@@ -167,9 +167,9 @@ mapEmbedUrl:
       emailLabelInfo: 'Email',
       phoneLabelInfo: 'Phone / WhatsApp',
       addressLabelInfo: 'Address',
-      nailHeading: 'Nail Salon Enquiries',
+      nailHeading: 'Nail & Eyelash Salon Enquiries',
       nailBody:
-        'Want to book a nail appointment at the same location? Feel free to ask about nail salon availability and services when contacting us!',
+        'Want to book a nail or eyelash appointment (eyelash extensions & lash treatments) at the same location? Feel free to ask about availability and services when contacting us!',
       mapHeading: 'Where I Work',
       mapTitle: 'Map showing Aof Tattoo Studio Phuket at 98 Kata Rd, Karon, Phuket',
       faqHeading: 'Frequently Asked Questions',
@@ -209,7 +209,6 @@ mapEmbedUrl:
     footer: {
       copyright: '© 2026 Aof Tattoo Studio Phuket. All rights reserved.',
       instagramLabel: 'Instagram',
-      facebookLabel: 'Facebook',
     },
   },
 };

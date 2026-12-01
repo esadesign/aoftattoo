@@ -60,11 +60,11 @@ export function ContactPage({ content, studio }: ContactPageProps) {
 
   return (
     <div className="max-w-[1200px] mx-auto px-6 py-12 lg:py-16 space-y-16">
-      <header className="space-y-4 border-b border-[#222222] pb-8">
+      <header className="space-y-4 border-b border-white/12 pb-8">
         <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[2px] text-white">
           {content.heading}
         </h1>
-        <p className="text-base sm:text-lg text-[#CCCCCC] max-w-2xl leading-relaxed">
+        <p className="text-base sm:text-lg text-[#D5D8E0] max-w-2xl leading-relaxed">
           {content.intro}
         </p>
       </header>
@@ -73,11 +73,11 @@ export function ContactPage({ content, studio }: ContactPageProps) {
         <Reveal className="lg:col-span-6">
           <section
             aria-labelledby="booking-form-heading"
-            className="rounded-xl bg-[#121212] border border-[#222222] p-6 sm:p-8 space-y-6"
+            className="fog-glass-surface rounded-xl border border-white/12 p-6 sm:p-8 space-y-6"
           >
             <h2
               id="booking-form-heading"
-              className="font-display text-xl sm:text-2xl font-bold uppercase tracking-[2px] text-white border-b border-[#222222] pb-4"
+              className="font-display text-xl sm:text-2xl font-bold uppercase tracking-[2px] text-white border-b border-white/12 pb-4"
             >
               {content.formHeading}
             </h2>
@@ -86,7 +86,7 @@ export function ContactPage({ content, studio }: ContactPageProps) {
               <div
                 role="status"
                 data-testid="booking-confirmation"
-                className="rounded-xl bg-[#070707] border border-[#222222] p-6 space-y-4"
+                className="rounded-xl bg-[#20232A]/85 border border-white/15 p-6 space-y-4"
               >
                 <div className="flex items-center gap-3 text-white">
                   <CheckCircle2 size={22} aria-hidden="true" />
@@ -94,7 +94,7 @@ export function ContactPage({ content, studio }: ContactPageProps) {
                     {content.sentTitle}
                   </h3>
                 </div>
-                <p className="text-sm sm:text-base text-[#CCCCCC] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#D5D8E0] leading-relaxed">
                   {content.sentMessage}
                 </p>
                 <div className="flex flex-wrap gap-3 pt-2">
@@ -107,7 +107,7 @@ export function ContactPage({ content, studio }: ContactPageProps) {
                   <button
                     type="button"
                     onClick={handleResetForm}
-                    className="rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[1.5px] border border-[#222222] text-white hover:border-white transition-colors cursor-pointer"
+                    className="rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[1.5px] border border-white/20 text-white hover:border-white transition-colors cursor-pointer"
                   >
                     {content.resetFormLabel}
                   </button>
@@ -136,7 +136,7 @@ export function ContactPage({ content, studio }: ContactPageProps) {
                     placeholder={content.namePlaceholder}
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? 'booking-name-error' : undefined}
-                    className="w-full rounded-xl bg-[#070707] border border-[#222222] px-4 py-3.5 text-sm sm:text-base text-white placeholder:text-[#666666] focus:outline-none focus:border-white transition-colors"
+                    className="w-full rounded-xl bg-[#20232A]/80 border border-white/15 px-4 py-3.5 text-sm sm:text-base text-white placeholder:text-[#8E939E] focus:outline-none focus:border-white transition-colors"
                   />
                   {errors.name && (
                     <p
@@ -152,7 +152,7 @@ export function ContactPage({ content, studio }: ContactPageProps) {
                 <div className="space-y-2">
                   <label
                     htmlFor="booking-email"
-                    className="block text-xs font-semibold uppercase tracking-[1.5px] text-[#A6A9B0]"
+                    className="block text-xs font-semibold uppercase tracking-[1.5px] text-[#B8BCC6]"
                   >
                     {content.emailLabel}
                   </label>
@@ -170,7 +170,7 @@ export function ContactPage({ content, studio }: ContactPageProps) {
                     placeholder={content.emailPlaceholder}
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'booking-email-error' : undefined}
-                    className="w-full rounded-xl bg-[#070707] border border-[#222222] px-4 py-3.5 text-sm sm:text-base text-white placeholder:text-[#666666] focus:outline-none focus:border-white transition-colors"
+                    className="w-full rounded-xl bg-[#20232A]/80 border border-white/15 px-4 py-3.5 text-sm sm:text-base text-white placeholder:text-[#8E939E] focus:outline-none focus:border-white transition-colors"
                   />
                   {errors.email && (
                     <p
@@ -186,7 +186,7 @@ export function ContactPage({ content, studio }: ContactPageProps) {
                 <div className="space-y-2">
                   <label
                     htmlFor="booking-message"
-                    className="block text-xs font-semibold uppercase tracking-[1.5px] text-[#A6A9B0]"
+                    className="block text-xs font-semibold uppercase tracking-[1.5px] text-[#B8BCC6]"
                   >
                     {content.messageLabel}
                   </label>
@@ -204,7 +204,7 @@ export function ContactPage({ content, studio }: ContactPageProps) {
                     placeholder={content.messagePlaceholder}
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={errors.message ? 'booking-message-error' : undefined}
-                    className="w-full rounded-xl bg-[#070707] border border-[#222222] px-4 py-3.5 text-sm sm:text-base text-white placeholder:text-[#666666] focus:outline-none focus:border-white transition-colors resize-y"
+                    className="w-full rounded-xl bg-[#20232A]/80 border border-white/15 px-4 py-3.5 text-sm sm:text-base text-white placeholder:text-[#8E939E] focus:outline-none focus:border-white transition-colors resize-y"
                   />
                   {errors.message && (
                     <p
@@ -231,24 +231,24 @@ export function ContactPage({ content, studio }: ContactPageProps) {
         <Reveal delayMs={80} className="lg:col-span-6 space-y-6">
           <section
             aria-labelledby="studio-info-heading"
-            className="rounded-xl bg-[#121212] border border-[#222222] p-6 sm:p-8 space-y-6"
+            className="fog-glass-surface rounded-xl border border-white/12 p-6 sm:p-8 space-y-6"
           >
             <h2
               id="studio-info-heading"
-              className="font-display text-xl sm:text-2xl font-bold uppercase tracking-[2px] text-white border-b border-[#222222] pb-4"
+              className="font-display text-xl sm:text-2xl font-bold uppercase tracking-[2px] text-white border-b border-white/12 pb-4"
             >
               {content.infoHeading}
             </h2>
 
             <dl className="space-y-4 text-sm sm:text-base">
               <div className="space-y-1">
-                <dt className="text-xs uppercase tracking-[1.5px] text-[#A6A9B0]">
+                <dt className="text-xs uppercase tracking-[1.5px] text-[#B8BCC6]">
                   {content.emailLabelInfo}
                 </dt>
                 <dd>
                   <a
                     href={`mailto:${studio.email}`}
-                    className="inline-flex items-center text-white hover:text-[#CCCCCC] transition-colors underline-offset-4 hover:underline"
+                    className="inline-flex items-center text-white hover:text-[#D5D8E0] transition-colors underline-offset-4 hover:underline"
                   >
                     <span>📧 {studio.email}</span>
                   </a>
@@ -256,13 +256,13 @@ export function ContactPage({ content, studio }: ContactPageProps) {
               </div>
 
               <div className="space-y-1">
-                <dt className="text-xs uppercase tracking-[1.5px] text-[#A6A9B0]">
+                <dt className="text-xs uppercase tracking-[1.5px] text-[#B8BCC6]">
                   {content.phoneLabelInfo}
                 </dt>
                 <dd>
                   <a
                     href={telHref}
-                    className="inline-flex items-center text-white hover:text-[#CCCCCC] transition-colors underline-offset-4 hover:underline tabular-nums"
+                    className="inline-flex items-center text-white hover:text-[#D5D8E0] transition-colors underline-offset-4 hover:underline tabular-nums"
                   >
                     <span>📞 {studio.phone}</span>
                   </a>
@@ -270,20 +270,36 @@ export function ContactPage({ content, studio }: ContactPageProps) {
               </div>
 
               <div className="space-y-1">
-                <dt className="text-xs uppercase tracking-[1.5px] text-[#A6A9B0]">
+                <dt className="text-xs uppercase tracking-[1.5px] text-[#B8BCC6]">
                   {content.addressLabelInfo}
                 </dt>
-                <dd className="text-[#CCCCCC]">
+                <dd className="text-[#D5D8E0]">
                   <span>📍 {studio.address}</span>
+                </dd>
+              </div>
+
+              <div className="space-y-2 pt-1">
+                <dt className="text-xs uppercase tracking-[1.5px] text-[#B8BCC6]">
+                  Social Media
+                </dt>
+                <dd className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={studio.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold uppercase tracking-[1.5px] text-white hover:border-white/50 hover:bg-white/10 transition-colors"
+                  >
+                    Instagram
+                  </a>
                 </dd>
               </div>
             </dl>
 
-            <div className="border-t border-[#222222] pt-6 space-y-2">
-              <h3 className="font-display text-sm sm:text-base font-bold uppercase tracking-[2px] text-[#A6A9B0]">
+            <div className="border-t border-white/12 pt-6 space-y-2">
+              <h3 className="font-display text-sm sm:text-base font-bold uppercase tracking-[2px] text-[#C6CAD3]">
                 {content.nailHeading}
               </h3>
-              <p className="text-sm sm:text-base text-[#CCCCCC] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#D5D8E0] leading-relaxed">
                 {content.nailBody}
               </p>
             </div>
@@ -292,11 +308,11 @@ export function ContactPage({ content, studio }: ContactPageProps) {
           <section aria-labelledby="where-i-work-heading" className="space-y-4">
             <h2
               id="where-i-work-heading"
-              className="font-display text-lg sm:text-xl font-bold uppercase tracking-[2px] text-[#A6A9B0]"
+              className="font-display text-lg sm:text-xl font-bold uppercase tracking-[2px] text-[#C6CAD3]"
             >
               {content.mapHeading}
             </h2>
-            <div className="aspect-video w-full rounded-xl border border-[#222222] bg-[#121212] overflow-hidden">
+            <div className="aspect-video w-full rounded-xl border border-white/12 fog-glass-surface overflow-hidden">
               <iframe
                 title={content.mapTitle}
                 src={studio.mapEmbedUrl}
@@ -311,10 +327,10 @@ export function ContactPage({ content, studio }: ContactPageProps) {
 
       <Reveal>
         <section aria-labelledby="faq-heading" className="space-y-6 pt-4">
-          <div className="border-b border-[#222222] pb-4">
+          <div className="border-b border-white/12 pb-4">
             <h2
               id="faq-heading"
-              className="font-display text-xl sm:text-2xl font-bold uppercase tracking-[2px] text-[#A6A9B0]"
+              className="font-display text-xl sm:text-2xl font-bold uppercase tracking-[2px] text-[#C6CAD3]"
             >
               {content.faqHeading}
             </h2>
@@ -327,14 +343,14 @@ export function ContactPage({ content, studio }: ContactPageProps) {
               return (
                 <div
                   key={faq.question}
-                  className="rounded-xl overflow-hidden border border-[#222222]"
+                  className="fog-glass-surface rounded-xl overflow-hidden border border-white/12"
                 >
                   <button
                     type="button"
                     onClick={() => toggleFaq(index)}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    className="w-full bg-[#121212] hover:bg-[#161616] px-6 py-5 flex items-center justify-between gap-6 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[-2px]"
+                    className="w-full hover:bg-white/[0.04] px-6 py-5 flex items-center justify-between gap-6 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[-2px]"
                   >
                     <span className="text-sm sm:text-base font-medium text-white">
                       {faq.question}
@@ -352,7 +368,7 @@ export function ContactPage({ content, studio }: ContactPageProps) {
                   {isOpen && (
                     <div
                       id={panelId}
-                      className="bg-[#0d0d0d] border-t border-[#222222] px-6 py-5 text-sm sm:text-base text-[#CCCCCC] leading-relaxed"
+                      className="bg-[#20232A]/65 border-t border-white/10 px-6 py-5 text-sm sm:text-base text-[#D5D8E0] leading-relaxed"
                     >
                       {faq.answer}
                     </div>
