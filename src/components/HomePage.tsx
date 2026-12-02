@@ -1,22 +1,28 @@
-import { LocaleContent, PageRoute, StudioInfo } from '../types/studio';
+import { CategorySlug, LocaleContent, PageRoute, StudioInfo } from '../types/studio';
+import { resolvePortfolioCategoryFilter } from '../utils/studioLogic';
 import { Reveal } from './Reveal';
 import { StudioImage } from './StudioImage';
 
 interface HomePageProps {
   content: LocaleContent;
   studio: StudioInfo;
-  onNavigate: (page: PageRoute) => void;
+  onNavigate: (page: PageRoute, category?: CategorySlug | 'all') => void;
 }
 
-const STYLE_TICKER_ITEMS = [
-  'SAK YANT',
-  'REALISM',
-  'GEOMETRIC',
-  'POLYNESIAN',
-  'FULL SLEEVE',
-  'MINIMAL',
-  'NAILS & EYELASHES',
-  'KARON & KATA PHUKET',
+interface StyleTickerItem {
+  label: string;
+  isPortfolioStyle: boolean;
+}
+
+const STYLE_TICKER_ITEMS: StyleTickerItem[] = [
+  { label: 'SAK YANT', isPortfolioStyle: true },
+  { label: 'REALISM', isPortfolioStyle: true },
+  { label: 'GEOMETRIC', isPortfolioStyle: true },
+  { label: 'POLYNESIAN', isPortfolioStyle: true },
+  { label: 'FULL SLEEVE', isPortfolioStyle: true },
+  { label: 'MINIMAL', isPortfolioStyle: true },
+  { label: 'NAILS & EYELASHES', isPortfolioStyle: false },
+  { label: 'KARON & KATA PHUKET', isPortfolioStyle: false },
 ];
 
 export function HomePage({ content, studio, onNavigate }: HomePageProps) {
@@ -24,6 +30,14 @@ export function HomePage({ content, studio, onNavigate }: HomePageProps) {
     studio.heroImage && studio.heroImage !== '/kuvat/logo.jpg'
       ? studio.heroImage
       : '/kuvat/hero.jpg';
+
+  const handleStyleClick = (styleLabel: string) => {
+    const matchedCategory = resolvePortfolioCategoryFilter(
+      styleLabel,
+      content.portfolio.categories,
+    );
+    onNavigate('portfolio', matchedCategory);
+  };
 
   return (
     <div>
@@ -51,6 +65,10 @@ export function HomePage({ content, studio, onNavigate }: HomePageProps) {
             <h1
               id="hero-heading"
               className="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold uppercase tracking-[2px] leading-[1.15] text-white [text-wrap:balance]"
+              style={{
+                textShadow:
+                  '0 0 10px rgba(255, 255, 255, 0.55), 0 0 26px rgba(255, 255, 255, 0.28)',
+              }}
             >
               {content.hero.title}
             </h1>
@@ -92,15 +110,25 @@ export function HomePage({ content, studio, onNavigate }: HomePageProps) {
       <div
         aria-label="Tattoo and beauty services"
         data-testid="style-marquee"
-        className="bg-black/45 border-y border-white/15 py-3.5 px-4 sm:px-6"
+        className="bg-black/45 border-y border-white/15 py-3 px-4 sm:px-6"
       >
-        <ul className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-2">
-          {STYLE_TICKER_ITEMS.map((styleLabel, index) => (
+        <ul className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-2.5 gap-y-2">
+          {STYLE_TICKER_ITEMS.map((item, index) => (
             <li
-              key={styleLabel}
-              className="flex items-center gap-3 sm:gap-4 font-display text-[11px] sm:text-xs font-bold uppercase tracking-[1.8px] sm:tracking-[2px] text-[#C6CAD3]"
+              key={item.label}
+              className="flex items-center gap-2 sm:gap-2.5 font-display text-[11px] font-bold uppercase tracking-[1.3px] text-[#C6CAD3]"
             >
-              <span>{styleLabel}</span>
+              {item.isPortfolioStyle ? (
+                <button
+                  type="button"
+                  onClick={() => handleStyleClick(item.label)}
+                  className="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[1.3px] text-[#E2E4E9] hover:bg-white/12 hover:border-white/45 hover:text-white active:bg-white/15 transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                >
+                  {item.label}
+                </button>
+              ) : (
+                <span className="text-[#B8BCC6] whitespace-nowrap">{item.label}</span>
+              )}
               {index < STYLE_TICKER_ITEMS.length - 1 && (
                 <span aria-hidden="true" className="text-[#6E7380]">
                   •

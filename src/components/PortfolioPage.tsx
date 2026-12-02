@@ -8,11 +8,22 @@ import { StudioImage } from './StudioImage';
 interface PortfolioPageProps {
   content: LocaleContent['portfolio'];
   items: PortfolioItem[];
+  selectedCategory: CategorySlug | 'all';
+  onSelectCategory: (category: CategorySlug | 'all') => void;
 }
 
-export function PortfolioPage({ content, items }: PortfolioPageProps) {
-  const [selectedCategory, setSelectedCategory] = useState<CategorySlug | 'all'>('all');
+export function PortfolioPage({
+  content,
+  items,
+  selectedCategory,
+  onSelectCategory,
+}: PortfolioPageProps) {
   const [lightboxItem, setLightboxItem] = useState<PortfolioItem | null>(null);
+
+  const setSelectedCategory = (category: CategorySlug | 'all') => {
+    setLightboxItem(null);
+    onSelectCategory(category);
+  };
 
   const groupedSections = useMemo(
     () => groupPortfolioByCategory(items, content.categories, selectedCategory),

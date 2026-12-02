@@ -6,11 +6,14 @@ import { HomePage } from './components/HomePage';
 import { Navbar } from './components/Navbar';
 import { PortfolioPage } from './components/PortfolioPage';
 import { DEFAULT_CONTENT } from './data/defaultContent';
-import { PageRoute, StudioContentData } from './types/studio';
+import { CategorySlug, PageRoute, StudioContentData } from './types/studio';
 import { normalizeStudioContent } from './utils/studioLogic';
 
 export default function App() {
   const [activePage, setActivePage] = useState<PageRoute>('home');
+  const [selectedPortfolioCategory, setSelectedPortfolioCategory] = useState<
+    CategorySlug | 'all'
+  >('all');
   const [contentData, setContentData] = useState<StudioContentData>(DEFAULT_CONTENT);
 
   useEffect(() => {
@@ -37,7 +40,10 @@ export default function App() {
     };
   }, []);
 
-  const handleNavigate = (page: PageRoute) => {
+  const handleNavigate = (page: PageRoute, category?: CategorySlug | 'all') => {
+    if (page === 'portfolio') {
+      setSelectedPortfolioCategory(category ?? 'all');
+    }
     setActivePage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -93,6 +99,8 @@ export default function App() {
             <PortfolioPage
               content={activeLocale.portfolio}
               items={contentData.portfolio}
+              selectedCategory={selectedPortfolioCategory}
+              onSelectCategory={setSelectedPortfolioCategory}
             />
           )}
           {activePage === 'contact' && (

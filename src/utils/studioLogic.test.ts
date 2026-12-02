@@ -6,6 +6,7 @@ import {
   filterPortfolioItems,
   groupPortfolioByCategory,
   normalizeStudioContent,
+  resolvePortfolioCategoryFilter,
   validateBookingForm,
 } from './studioLogic';
 
@@ -24,7 +25,7 @@ test('groupPortfolioByCategory returns all 10 categories when filter is all', ()
 test('groupPortfolioByCategory filters to a single category cleanly', () => {
   const sections = groupPortfolioByCategory(
     DEFAULT_CONTENT.portfolio,
-    DEFAULT_CONTENT.th.portfolio.categories,
+    DEFAULT_CONTENT.en.portfolio.categories,
     'geometric',
   );
   assert.equal(sections.length, 1);
@@ -42,7 +43,19 @@ test('filterPortfolioItems returns flat list matching category', () => {
   assert.equal(sakYant[0].category, 'sak-yant');
 });
 
-test('validateBookingForm catches missing fields and invalid email in EN and TH', () => {
+test('resolvePortfolioCategoryFilter maps style labels and aliases case-insensitively and falls back to all', () => {
+  const categories = DEFAULT_CONTENT.en.portfolio.categories;
+  assert.equal(resolvePortfolioCategoryFilter('SAK YANT', categories), 'sak-yant');
+  assert.equal(resolvePortfolioCategoryFilter('REALISM', categories), 'realistic');
+  assert.equal(resolvePortfolioCategoryFilter('geometric', categories), 'geometric');
+  assert.equal(resolvePortfolioCategoryFilter('POLYNESIAN', categories), 'polynesian');
+  assert.equal(resolvePortfolioCategoryFilter('FULL SLEEVE', categories), 'full-sleeve');
+  assert.equal(resolvePortfolioCategoryFilter('MINIMAL', categories), 'minimal');
+  assert.equal(resolvePortfolioCategoryFilter('Cover Up', categories), 'coverup');
+  assert.equal(resolvePortfolioCategoryFilter('KARON & KATA PHUKET', categories), 'all');
+});
+
+test('validateBookingForm catches missing fields and invalid email and accepts valid input', () => {
   const enErrors = validateBookingForm(
     { name: '   ', email: 'not-an-email', message: '' },
     DEFAULT_CONTENT.en.contact.validation,
@@ -51,11 +64,11 @@ test('validateBookingForm catches missing fields and invalid email in EN and TH'
   assert.equal(enErrors.email, DEFAULT_CONTENT.en.contact.validation.emailInvalid);
   assert.equal(enErrors.message, DEFAULT_CONTENT.en.contact.validation.messageRequired);
 
-  const thErrors = validateBookingForm(
-    { name: 'สมชาย', email: 'somchai@example.com', message: 'อยากสักยันต์' },
-    DEFAULT_CONTENT.th.contact.validation,
+  const validErrors = validateBookingForm(
+    { name: 'Somchai', email: 'somchai@example.com', message: 'Custom Sak Yant design' },
+    DEFAULT_CONTENT.en.contact.validation,
   );
-  assert.deepEqual(thErrors, {});
+  assert.deepEqual(validErrors, {});
 });
 
 test('buildMailtoUrl encodes recipient, subject, and body properly', () => {
@@ -77,5 +90,4 @@ test('normalizeStudioContent merges partial CMS payload safely with defaults', (
   assert.equal(merged.studio.email, 'aof@aoftattoostudio.com');
   assert.equal(merged.portfolio.length, 10);
   assert.equal(merged.en.contact.faqs.length, 6);
-  assert.equal(merged.th.contact.faqs.length, 6);
 });
