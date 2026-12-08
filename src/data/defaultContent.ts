@@ -22,7 +22,7 @@ export const DEFAULT_CONTENT: StudioContentData = {
     address: '98, 98 Kata Rd, Karon, Amphoe Mueang Phuket, Phuket 83100, Thailand',
     mapEmbedUrl:
       'https://maps.google.com/maps?q=98%20Kata%20Rd%2C%20Karon%2C%20Amphoe%20Mueang%20Phuket%2C%20Phuket%2083100%2C%20Thailand&t=&z=16&ie=UTF8&iwloc=&output=embed',
-    instagram: 'https://www.instagram.com/aoftattoophuket?evlk=dTdnajQwdHdjN2Fi',
+    instagram: 'https://www.instagram.com/aoftattoophuket',
   },
   portfolio: [
     {
