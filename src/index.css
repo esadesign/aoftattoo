@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  html {
+    background-color: #0d0e11;
+    color: #cccccc;
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0d0e11;
+    color: #cccccc;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+  }
+}
+
+.site-smoke-bg {
+  background-image:
+    radial-gradient(ellipse 65% 55% at 18% 20%, rgba(125, 132, 145, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 82% 40%, rgba(90, 96, 108, 0.24) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 55% at 45% 85%, rgba(75, 80, 90, 0.20) 0%, transparent 70%),
+    radial-gradient(circle at 50% 50%, #1c1e24 0%, #090a0d 100%);
+}
+
+.navbar-glass {
+  background-color: rgba(7, 7, 7, 0.96);
+}
+
+.fog-glass-surface {
+  background-color: rgba(18, 18, 18, 0.9);
+}
+
+.logo-fog-blend {
+  mix-blend-mode: screen;
+  filter: brightness(1.06) contrast(1.08);
+}
+
+.cta-primary {
+  background-color: #ffffff;
+  color: #1c1f26;
+  border: 1px solid #ffffff;
+  border-radius: 9999px;
+  transition:
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-primary:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.cta-secondary {
+  background-color: rgba(18, 18, 18, 0.85);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 9999px;
+  transition:
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cta-secondary:hover {
+  background-color: rgba(42, 44, 52, 0.92);
+  border-color: #ffffff;
+}
+
+.luxury-card {
+  background-color: rgba(18, 18, 18, 0.9);
+  border-radius: 12px;
+  transition:
+    background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-card:hover {
+  background-color: rgba(26, 28, 34, 0.94);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.portfolio-card-img {
+  filter: grayscale(18%);
+  transition: filter 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-card:hover .portfolio-card-img,
+.portfolio-card:focus-visible .portfolio-card-img {
+  filter: grayscale(0%);
+}
+
+.reveal-block {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
